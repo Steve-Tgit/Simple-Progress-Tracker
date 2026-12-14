@@ -1,0 +1,60 @@
+<!-- ... existing code ... -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lock-In Tracker</title>
+  <!-- PWA Manifest & Mobile Web App Metadata -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1E1E1E" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lock-In" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<!-- ... existing code ... -->
+    @media (max-width: 620px), (display-mode: standalone) {
+      body {
+        padding: 0;
+        background: var(--bg-card);
+      }
+      .app-shell {
+        max-width: 100%;
+        min-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .top-bar {
+        padding-top: calc(16px + env(safe-area-inset-top));
+      }
+      .bottom-dock {
+        padding-bottom: calc(14px + env(safe-area-inset-bottom));
+      }
+    }
+/* ... existing code ... -->
+    function saveState() {
+      try {
+        state.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+// ... existing code ... -->
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      recordLogin(getTodayISO());
+      renderAll();
+    });
+  </script>
+
+  <!-- Service Worker Registration (PWA Offline Support) -->
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
